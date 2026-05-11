@@ -1,0 +1,48 @@
+# Alibaba Cloud Wan Video Generator Configuration for ViMax
+# Drop-in replacement for Google Veo — uses Alibaba's DashScope API
+#
+# Available models (Wan 2.7 is latest, April 2026):
+#   wan2.1-t2v-turbo    — Fast text-to-video (480p-720p)
+#   wan2.1-t2v-plus     — Higher quality text-to-video
+#   wanx2.1-t2v-turbo   — Alternative turbo model
+#   wanx2.1-i2v-turbo   — Image-to-video (first frame)
+#   wan2.6-t2v          — Multi-shot cinematic, 1080p, up to 15s
+#   wan2.6-i2v          — Image-to-video with first+last frame
+#   wan2.7-t2v          — Latest, Thinking Mode, best quality
+#   wan2.7-i2v          — Latest image-to-video
+#
+# Get API key: https://dashscope.console.aliyun.com
+# Pricing: ~$0.07-0.15 per 5-second clip (720p-1080p)
+#
+# Regions:
+#   China:       https://dashscope.aliyuncs.com
+#   Singapore:   https://dashscope-intl.aliyuncs.com
+
+chat_model:
+  init_args:
+    model: google/gemini-2.5-flash-lite-preview-09-2025
+    model_provider: openai
+    api_key:
+    base_url: https://openrouter.ai/api/v1
+  max_requests_per_minute: 500
+  max_requests_per_day: 2000
+
+image_generator:
+  class_path: tools.ImageGeneratorNanobananaGoogleAPI
+  init_args:
+    api_key:
+  max_requests_per_minute: 10
+  max_requests_per_day: 500
+
+video_generator:
+  class_path: tools.VideoGeneratorWanAlibabaAPI
+  init_args:
+    api_key: sk-da8bbe54db4b42f29b94ace905d0120e
+    base_url: https://dashscope.aliyuncs.com
+    t2v_model: wan2.1-t2v-turbo
+    ff2v_model: wanx2.1-i2v-turbo
+    flf2v_model: wanx2.1-i2v-turbo
+  max_requests_per_minute: 5
+  max_requests_per_day: 50
+
+working_dir: .working_dir/idea2video_wan

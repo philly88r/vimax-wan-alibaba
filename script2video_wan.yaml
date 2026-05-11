@@ -1,0 +1,31 @@
+# Alibaba Cloud Wan — Script-to-Video Configuration
+# Use Wan 2.7 for best quality with multi-shot support
+
+chat_model:
+  init_args:
+    model: google/gemini-2.5-flash-lite-preview-09-2025
+    model_provider: openai
+    api_key:
+    base_url: https://openrouter.ai/api/v1
+  max_requests_per_minute: 500
+  max_requests_per_day: 2000
+
+image_generator:
+  class_path: tools.ImageGeneratorNanobananaGoogleAPI
+  init_args:
+    api_key:
+  max_requests_per_minute: 10
+  max_requests_per_day: 500
+
+video_generator:
+  class_path: tools.VideoGeneratorWanAlibabaAPI
+  init_args:
+    api_key: sk-da8bbe54db4b42f29b94ace905d0120e
+    base_url: https://dashscope.aliyuncs.com
+    t2v_model: wan2.1-t2v-turbo
+    ff2v_model: wanx2.1-i2v-turbo
+    flf2v_model: wanx2.1-i2v-turbo
+  max_requests_per_minute: 5
+  max_requests_per_day: 50
+
+working_dir: .working_dir/script2video_wan
